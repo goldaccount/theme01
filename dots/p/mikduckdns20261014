@@ -1,0 +1,29 @@
+:global actualIP value=[/ip address get [find where interface=pppoe-out1] value-name=address];
+:global actualIP value=[:pick $actualIP -1 [:find $actualIP "/" -1] ];
+:if ([:len [/file find where name=ipstore.txt]] < 1 ) do={
+ /file print file=ipstore.txt where name=ipstore.txt;
+ /delay delay-time=2;
+ /file set ipstore.txt contents="0.0.0.0";
+};
+:global previousIP value=[/file get [find where name=ipstore.txt ] value-name=contents];
+:if ($previousIP != $actualIP) do={
+ :log info message=("Try to Update DuckDNS with actual IP ".$actualIP." -  Previous IP are ".$previo>
+  {
+    :onerror err in={
+      /tool fetch mode=https keep-result=yes dst-path=duckdns-result.txt address=[:resolve www.duckd>
+      /delay delay-time=5;
+      :global lastChange value=[/file get [find where name=duckdns-result.txt ] value-name=contents];
+      :global previousIP value=$actualIP;
+       /file set ipstore.txt contents=$actualIP;
+       :if ($lastChange = "OK") do={:log warning message=("DuckDNS update successfull with IP ".$act>
+       :if ($lastChange = "KO") do={:log error message=("Fail to update DuckDNS with new IP ".$actua>
+     } do={
+       /delay delay-time=5;
+       /system/script/run newduck;
+       /delay delay-time=5;
+       /system/script/run duckdns;
+     };
+  };
+};
+:put [/file get ipstore.txt contents]
+:put [/file get duckdns-result.txt contents]

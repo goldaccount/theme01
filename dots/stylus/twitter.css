@@ -1,0 +1,30 @@
+/*Bottom right Grok button*/
+[data-testid="GrokDrawerHeader"],
+/*Twitter recommended*/
+[aria-labelledby^="accessible-list-16"],[aria-labelledby^="accessible-list-3"],
+[aria-label="タイムライン: 速報"], [role="complementary"]
+{
+    display: none !important;
+    opacity: 0.01 !important;
+}
+
+/*Twitter reply*/
+div[data-testid="cellInnerDiv"]:not(:first-of-type) /*article[data-testid="tweet"] */
+{
+    opacity: 0.01 !important;
+}
+
+div[data-testid="cellInnerDiv"]:not(:first-of-type):hover /*article[data-testid="tweet"]:hover*/
+{
+    opacity: 1 !important;
+}
+/*Left Nav*/
+header[role="banner"]
+{
+    flex-grow: 0.1 ;
+}
+/*Center Article*/
+main[role="main"] div[data-testid="primaryColumn"]
+{
+    max-width: 100% !important;
+}

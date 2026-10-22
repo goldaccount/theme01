@@ -1,0 +1,10 @@
+{
+	local duck
+	:set duck [resolve duckdns.org]
+	:put "New duckdns.org IP = $duck"
+	:if ( [/ip/firewall/address-list/find list=pubdns address=$duck] ) \
+		do={:put "$duck IP exists, no update" } \
+		else={/ip/firewall/address-list/set list=pubdns address=$duck numbers=24 } \
+}
+	
+
