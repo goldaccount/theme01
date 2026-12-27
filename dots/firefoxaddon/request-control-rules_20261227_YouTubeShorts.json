@@ -1,0 +1,22 @@
+[
+  {
+    "uuid": "de7d7f9d-f626-43c1-babd-a26d52124339",
+    "pattern": {
+      "scheme": "*",
+      "host": [
+        "www.youtube.com"
+      ],
+      "path": [
+        "shorts/*"
+      ]
+    },
+    "types": [
+      "main_frame"
+    ],
+    "action": "redirect",
+    "active": true,
+    "redirectUrl": "{protocol}//youtu.be{pathname/shorts\\//|/$/&playlist=UcG5OrFcUwC4KrYrOuUzReSfE3LzFcYaOmU6TaUsBrE}",
+    "title": "YouTube%20Shorts%202",
+    "tag": "youtube"
+  }
+]
